@@ -27,7 +27,7 @@ def create_event():
         return jsonify({"error": "Title is required"}), 400
     title = data["title"]
     if not isinstance(title, str) or not title.strip():
-        return jsonify({"error": "Title must be anon-empty string"}), 400
+        return jsonify({"error": "Title must be a non-empty string"}), 400
     # TODO: Task 3 - Implement the Loop and Process Each Element
     max_id = 0
     for event in events:
@@ -50,7 +50,7 @@ def update_event(event_id):
         return jsonify({"error": "Title is required"}), 400
     title = data["title"]
     if not isinstance(title, str) or not title.strip():
-        return jsonify({"error": "Title must be anon-empty string"}), 400
+        return jsonify({"error": "Title must be a non-empty string"}), 400
     # TODO: Task 3 - Implement the Loop and Process Each Element
     for event in events:
         if event.id == event_id:
