@@ -22,22 +22,43 @@ events = [
 @app.route("/events", methods=["POST"])
 def create_event():
     # TODO: Task 2 - Design and Develop the Code
-
+    data = request.get_json(silent=True)
+    if not data or "title" not in data:
+        return jsonify({"error": "Title is required"}), 400
+    title = data["title"]
+    if not isinstance(title, str) or not title.strip():
+        return jsonify({"error": "Title must be anon-empty string"}), 400
     # TODO: Task 3 - Implement the Loop and Process Each Element
+    max_id = 0
+    for event in events:
+        if event.id > max_id:
+            max_id = event.id 
 
     # TODO: Task 4 - Return and Handle Results
-    pass
+    new_event = Event(max_id + 1, title.strip())
+    events.append(new_event)
+    return jsonify(new_event.to_dict()), 201
+
 
 # TODO: Task 1 - Define the Problem
 # Update the title of an existing event
 @app.route("/events/<int:event_id>", methods=["PATCH"])
 def update_event(event_id):
     # TODO: Task 2 - Design and Develop the Code
-
+    data = request.get_json(silent=True)
+    if not data or "title" not in data:
+        return jsonify({"error": "Title is required"}), 400
+    title = data["title"]
+    if not isinstance(title, str) or not title.strip():
+        return jsonify({"error": "Title must be anon-empty string"}), 400
     # TODO: Task 3 - Implement the Loop and Process Each Element
+    for event in events:
+        if event.id == event_id:
+            event.title = title.strip()
+            return jsonify(event.to_dict()), 200
 
     # TODO: Task 4 - Return and Handle Results
-    pass
+    return jsonify({"error": "Event not found"}), 404
 
 # TODO: Task 1 - Define the Problem
 # Remove an event from the list
@@ -46,9 +67,12 @@ def delete_event(event_id):
     # TODO: Task 2 - Design and Develop the Code
 
     # TODO: Task 3 - Implement the Loop and Process Each Element
-
+    for event in events:
+        if event.id == event_id:
+            events.remove(event)
+            return "", 204
     # TODO: Task 4 - Return and Handle Results
-    pass
+    return jsonify({"error": "Event not found"}), 404
 
 if __name__ == "__main__":
     app.run(debug=True)
